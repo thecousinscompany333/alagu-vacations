@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { useClientValue } from "@/lib/use-client-value";
 import { ArrowRight, CalendarDays, MapPin, Navigation, Users } from "lucide-react";
 import { TurnstileField } from "@/components/site/TurnstileField";
+import { LocationInput } from "@/components/site/LocationInput";
 import { TRIP_TYPES } from "@/lib/types";
 import { todayInIndia } from "@/lib/validation";
 
@@ -62,11 +63,11 @@ export function QuickBooking({ minDate, turnstileSiteKey }: QuickBookingProps) {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
         <div className="lg:col-span-1">
           <label htmlFor="qb-pickup" className={label}><MapPin className="h-3.5 w-3.5" aria-hidden />Pickup</label>
-          <input id="qb-pickup" name="pickup_location" placeholder="e.g. Dindigul" className={field} autoComplete="address-level2" />
+          <LocationInput id="qb-pickup" name="pickup_location" placeholder="e.g. Dindigul" className={field} />
         </div>
         <div className="lg:col-span-1">
           <label htmlFor="qb-dest" className={label}><Navigation className="h-3.5 w-3.5" aria-hidden />Destination</label>
-          <input id="qb-dest" name="destination" placeholder="Where to?" className={field} />
+          <LocationInput id="qb-dest" name="destination" placeholder="Where to?" className={field} />
         </div>
         <div>
           <label htmlFor="qb-start" className={label}><CalendarDays className="h-3.5 w-3.5" aria-hidden />Start date</label>
