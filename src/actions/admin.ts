@@ -11,6 +11,7 @@ import { isRegisteredAdminEmail } from "@/lib/supabase/service";
 import { SITE_URL } from "@/lib/site";
 import { CONTENT_TAG } from "@/lib/data";
 import { ENQUIRY_STATUSES } from "@/lib/types";
+import { optionalMobileSchema } from "@/lib/phone";
 
 export type ActionResult = { ok: boolean; message: string } | null;
 
@@ -367,12 +368,7 @@ export async function deleteGalleryItem(formData: FormData) {
 
 /* ------------------------------------------------------------ settings */
 
-const phone = z
-  .string()
-  .trim()
-  .transform((v) => v.replace(/[^\d+]/g, ""))
-  .refine((v) => v === "" || /^\+?\d{10,13}$/.test(v), "Enter a valid phone number")
-  .transform((v) => v || null);
+const phone = optionalMobileSchema;
 
 export async function saveSettings(_prev: ActionResult, formData: FormData): Promise<ActionResult> {
   const { supabase } = await requireSuperAdmin();
