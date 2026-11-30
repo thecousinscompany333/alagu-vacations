@@ -5,6 +5,7 @@ import { Card, LoadingBlock, PageTitle } from "@/components/admin/ui";
 import { requireSuperAdmin } from "@/lib/auth";
 import { FALLBACK_SETTINGS } from "@/lib/fallback";
 import type { SiteSettings } from "@/lib/types";
+import { PhoneInput } from "@/components/site/PhoneInput";
 
 export default function SettingsPage() {
   return (
@@ -28,13 +29,22 @@ async function SettingsForm() {
       {opts.hint && <p className="mt-1 text-xs text-slate-500">{opts.hint}</p>}
     </div>
   );
+  const phoneField = (name: "phone" | "whatsapp", label: string, hint?: string) => (
+    <div>
+      <label className={adminLabel}>
+        {label}
+        <PhoneInput name={name} defaultValue={s[name]} className={adminInput} />
+      </label>
+      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+    </div>
+  );
   return (
     <Card>
       <ActionForm key={JSON.stringify(s)} action={saveSettings} className="grid gap-5 sm:grid-cols-2">
         {field("business_name", "Business name")}
         {field("tagline", "Tagline")}
-        {field("phone", "Phone (click-to-call)", { type: "tel", placeholder: "10-digit number" })}
-        {field("whatsapp", "WhatsApp number", { type: "tel", hint: "Customers' WhatsApp messages are sent to this number." })}
+        {phoneField("phone", "Phone (click-to-call)")}
+        {phoneField("whatsapp", "WhatsApp number", "Customers' WhatsApp messages are sent to this number.")}
         {field("email", "Email", { type: "email", hint: "Leave empty to hide email on the website." })}
         {field("instagram_url", "Instagram URL", { type: "url" })}
         {field("address", "Street address", { hint: "Leave empty until confirmed." })}

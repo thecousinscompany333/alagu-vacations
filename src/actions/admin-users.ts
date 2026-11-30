@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { ActionResult } from "@/actions/admin";
 import { requireSuperAdmin } from "@/lib/auth";
+import { optionalMobileSchema } from "@/lib/phone";
 import { createServiceClient } from "@/lib/supabase/service";
 
 const newAdminSchema = z
@@ -27,7 +28,7 @@ const optionalField = (max: number) =>
 const partnerSchema = z.object({
   business_name: z.string().trim().min(2, "Enter the partner's business name.").max(120),
   contact_name: optionalField(100),
-  phone: optionalField(20),
+  phone: optionalMobileSchema,
 });
 
 export async function createAdminUser(_prev: ActionResult, formData: FormData): Promise<ActionResult> {

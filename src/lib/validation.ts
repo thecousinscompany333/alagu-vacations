@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { mobileSchema } from "@/lib/phone";
 
 const optionalText = (max: number) =>
   z
@@ -19,12 +20,7 @@ export const enquirySchema = z
   .object({
     full_name: z.string().trim().min(2, "Please enter your full name").max(100),
     // Digits only, exactly 10, starting 6-9. No letters, spaces, +91 or extra digits.
-    mobile: z
-      .string()
-      .trim()
-      .regex(/^\d+$/, "Use numbers only")
-      .regex(/^\d{10}$/, "Enter exactly 10 digits")
-      .regex(/^[6-9]/, "Enter a valid Indian mobile number (starts with 6, 7, 8 or 9)"),
+    mobile: mobileSchema,
     email: z
       .string()
       .trim()

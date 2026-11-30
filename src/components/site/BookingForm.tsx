@@ -10,6 +10,7 @@ import { buildEnquiryMessage, formatDate, formatPhone, phoneDigits, whatsappLink
 import { todayInIndia } from "@/lib/validation";
 import { TurnstileField } from "@/components/site/TurnstileField";
 import { LocationInput } from "@/components/site/LocationInput";
+import { PhoneInput } from "@/components/site/PhoneInput";
 import { useClientValue } from "@/lib/use-client-value";
 
 export type VehicleOption = { id: string; name: string };
@@ -63,13 +64,33 @@ export function BookingForm({ prefill, vehicleOptions, phone, whatsapp, minDate,
   }
 
   const vehicleName = (id?: string) => vehicleOptions.find((v) => v.id === id)?.name;
+  const successLink =
+    state.status === "success"
+      ? whatsappLink(
+          whatsapp,
+          buildEnquiryMessage({
+            reference: state.reference,
+            ...state.enquiry,
+            passengers: state.enquiry.passengers,
+            vehicle_preference: vehicleName(state.enquiry.vehicle_id),
+          }),
+        )
+      : null;
+
+  // Once the enquiry is saved, take the customer straight to WhatsApp with the booking details prefilled.
+  // A new tab keeps this confirmation page open; if the browser blocks it, open WhatsApp in this tab instead.
+  const openedFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (state.status !== "success" || !successLink || demo || openedFor.current === state.reference) return;
+    openedFor.current = state.reference;
+    const win = window.open(successLink, "_blank");
+    if (win) win.opener = null;
+    else window.location.assign(successLink);
+  }, [state, successLink, demo]);
 
   if (state.status === "success") {
     const e = state.enquiry;
-    const wa = whatsappLink(
-      whatsapp,
-      buildEnquiryMessage({ reference: state.reference, ...e, passengers: e.passengers, vehicle_preference: vehicleName(e.vehicle_id) }),
-    );
+    const wa = successLink;
     return (
       <div className="rounded-[1.75rem] bg-white p-6 text-center shadow-lift ring-1 ring-navy-100 sm:p-10" role="status">
         <CircleCheck className="mx-auto h-14 w-14 text-emerald-600" aria-hidden />
@@ -117,8 +138,8 @@ export function BookingForm({ prefill, vehicleOptions, phone, whatsapp, minDate,
         </p>
         {wa && !demo && (
           <p className="mx-auto mt-4 max-w-md text-sm text-muted">
-            <strong className="text-ink">Next step:</strong> tap the green button below, then press <strong>Send</strong> in
-            WhatsApp so your trip details reach Alagu on the same number you see on our site.
+            <strong className="text-ink">Next step:</strong> we&apos;ve opened WhatsApp with your trip details filled in. Press{" "}
+            <strong>Send</strong> there so they reach Alagu. If WhatsApp didn&apos;t open, tap the green button below.
           </p>
         )}
 
@@ -208,9 +229,7 @@ export function BookingForm({ prefill, vehicleOptions, phone, whatsapp, minDate,
           </div>
           <div>
             <label htmlFor="mobile" className={lbl}>Mobile number <span className="text-red-600">*</span></label>
-            <input id="mobile" name="mobile" type="tel" required inputMode="numeric" autoComplete="tel-national" placeholder="10-digit mobile"
-              pattern="[6-9][0-9]{9}" title="10-digit mobile number, numbers only"
-              onInput={(ev) => { ev.currentTarget.value = mobileDigits(ev.currentTarget.value); }}
+            <PhoneInput id="mobile" name="mobile" required
               defaultValue={values.mobile ?? ""} className={`${input} ${errors.mobile ? bad : ok}`} {...aria("mobile")} />
             {fieldError("mobile")}
           </div>
@@ -329,10 +348,4 @@ function Detail({ k, v }: { k: string; v: string }) {
       <dd className="font-medium text-ink">{v}</dd>
     </div>
   );
-}
-
-/** Keeps the mobile field to digits only, at most 10. A pasted or autofilled "+91 98765 43210" becomes "9876543210". */
-function mobileDigits(raw: string): string {
-  const digits = raw.replace(/\D/g, "");
-  return (digits.length > 10 ? digits.replace(/^(91|0)(?=\d{10}$)/, "") : digits).slice(0, 10);
 }

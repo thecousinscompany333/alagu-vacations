@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createAdminUser } from "@/actions/admin-users";
+import { PhoneInput } from "@/components/site/PhoneInput";
 import { ActionForm, PasswordField, SubmitButton, adminInput, adminLabel } from "@/components/admin/forms";
 
 export function AddAdminForm() {
@@ -52,7 +53,7 @@ export function AddAdminForm() {
             <label className={adminLabel} htmlFor="partner-phone">
               Phone
             </label>
-            <input id="partner-phone" name="phone" type="tel" maxLength={20} className={adminInput} />
+            <PhoneInput id="partner-phone" name="phone" className={adminInput} />
           </div>
           <p className="text-xs text-slate-500">After adding, assign their vehicles on the Vehicles page (Owner).</p>
         </fieldset>
