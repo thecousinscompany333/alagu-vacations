@@ -1,14 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { Loader2, MapPin } from "lucide-react";
-
-type Suggestion = { label: string; detail: string };
+import { useId, useMemo, useState } from "react";
+import { MapPin } from "lucide-react";
+import { matchPlaces, type PlaceSuggestion } from "@/lib/indian-places";
 
 /**
- * Text input with place suggestions from /api/places (free OpenStreetMap search).
- * The value is always plain text: customers can type anything, pick a suggestion, or ignore them.
- * If the service is slow or down, it behaves like a normal input.
+ * Text input with suggestions from a built-in list of Indian cities, states and union territories.
+ * No network calls. The value is always plain text: customers can type anything, pick a suggestion, or ignore them.
  */
 export function LocationInput({
   id,
@@ -17,6 +15,7 @@ export function LocationInput({
   placeholder,
   className,
   required,
+  autoComplete,
   ...ariaProps
 }: {
   id: string;
@@ -25,51 +24,31 @@ export function LocationInput({
   placeholder?: string;
   className?: string;
   required?: boolean;
+  autoComplete?: string;
   "aria-invalid"?: boolean;
   "aria-describedby"?: string;
 }) {
   const [value, setValue] = useState(defaultValue);
-  const [items, setItems] = useState<Suggestion[]>([]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const [loading, setLoading] = useState(false);
-  const typed = useRef(false); // only search after the user types, not for prefilled values
+  const [typed, setTyped] = useState(false); // only suggest after the user types, not for prefilled values
   const listId = useId();
 
-  useEffect(() => {
-    const q = value.trim();
-    if (!typed.current || q.length < 3) return;
-    const ctrl = new AbortController();
-    const timer = setTimeout(async () => {
-      setLoading(true);
-      try {
-        const res = await fetch(`/api/places?q=${encodeURIComponent(q)}`, { signal: ctrl.signal });
-        const data = res.ok ? ((await res.json()) as { suggestions?: Suggestion[] }) : { suggestions: [] };
-        const list = (data.suggestions ?? []).filter((s) => s.label.toLowerCase() !== q.toLowerCase());
-        setItems(list);
-        setActive(-1);
-        setOpen(list.length > 0);
-      } catch {
-        // Aborted or offline: keep free typing.
-      } finally {
-        if (!ctrl.signal.aborted) setLoading(false);
-      }
-    }, 300);
-    return () => {
-      clearTimeout(timer);
-      ctrl.abort();
-    };
-  }, [value]);
+  const items = useMemo<PlaceSuggestion[]>(
+    () => (typed && value.trim().length >= 2 ? matchPlaces(value) : []),
+    [typed, value],
+  );
+  const showList = open && items.length > 0;
 
-  function choose(s: Suggestion) {
-    typed.current = false;
+  function choose(s: PlaceSuggestion) {
+    setTyped(false);
     setValue(s.label);
     setOpen(false);
-    setItems([]);
+    setActive(-1);
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
-    if (!open || !items.length) return;
+    if (!showList) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setActive((a) => (a + 1) % items.length);
@@ -93,28 +72,25 @@ export function LocationInput({
         placeholder={placeholder}
         value={value}
         maxLength={160}
-        autoComplete="off"
+        autoComplete={autoComplete ?? "off"}
         role="combobox"
         aria-autocomplete="list"
-        aria-expanded={open}
+        aria-expanded={showList}
         aria-controls={listId}
-        aria-activedescendant={open && active >= 0 ? `${listId}-${active}` : undefined}
+        aria-activedescendant={showList && active >= 0 ? `${listId}-${active}` : undefined}
         onChange={(e) => {
-          typed.current = true;
+          setTyped(true);
           setValue(e.target.value);
-          if (e.target.value.trim().length < 3) {
-            setOpen(false);
-            setLoading(false);
-          }
+          setActive(-1);
+          setOpen(true);
         }}
         onKeyDown={onKeyDown}
-        onFocus={() => items.length > 0 && setOpen(true)}
+        onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
-        className={`${className ?? ""} pr-10`}
+        className={className}
         {...ariaProps}
       />
-      {loading && <Loader2 className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted" aria-hidden />}
-      {open && (
+      {showList && (
         <div className="absolute left-0 right-0 top-full z-30 mt-1 overflow-hidden rounded-xl border border-navy-100 bg-white shadow-lift">
           <ul id={listId} role="listbox" className="max-h-72 overflow-y-auto py-1">
             {items.map((s, i) => (
@@ -134,18 +110,11 @@ export function LocationInput({
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden />
                 <span className="min-w-0">
                   <span className="block truncate text-ink">{s.label}</span>
-                  {s.detail && <span className="block truncate text-xs capitalize text-muted">{s.detail}</span>}
+                  <span className="block truncate text-xs text-muted">{s.detail}</span>
                 </span>
               </li>
             ))}
           </ul>
-          <p className="border-t border-slate-100 px-4 py-1.5 text-[10px] text-muted">
-            Suggestions ©{" "}
-            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline" onMouseDown={(e) => e.preventDefault()}>
-              OpenStreetMap
-            </a>{" "}
-            contributors
-          </p>
         </div>
       )}
     </div>
