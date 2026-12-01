@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     description,
     locale: "en_IN",
     images: [
-      { url: "/images/van-front.webp", width: 1200, height: 900, alt: "Alagu Vacations Force Urbania van" },
+      { url: "/images/van-front.webp", width: 960, height: 1200, alt: "Alagu Vacations Force Urbania van" },
       { url: "/images/poster-budget-package-trips.webp", width: 597, height: 343, alt: "Alagu Vacations: budget trips and package trips" },
     ],
   },
