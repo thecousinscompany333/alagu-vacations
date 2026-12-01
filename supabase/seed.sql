@@ -31,7 +31,8 @@ values (
   '/images/van-front.webp',
   array['/images/van-front.webp', '/images/van-side.webp', '/images/interior-cabin.webp',
         '/images/interior-seats.webp', '/images/interior-aisle.webp', '/images/interior-cockpit.webp',
-        '/images/interior-dashboard.webp'],
+        '/images/interior-dashboard.webp', '/images/van-side-door.webp', '/images/interior-curtains.webp',
+        '/images/interior-rear-bench.webp'],
   1
 );
 
@@ -44,5 +45,8 @@ insert into public.gallery_items (image_url, caption, sort_order) values
   ('/images/launch-keys.webp',          'Key handover, November 2026',            6),
   ('/images/interior-cockpit.webp',     'Driver cabin',                           7),
   ('/images/poster-new-services.webp',  'Budget trips and package trips',         8),
-  ('/images/interior-dashboard.webp',   'Touchscreen infotainment',               9);
+  ('/images/interior-dashboard.webp',   'Overhead TV screen',                     9),
+  ('/images/van-side-door.webp',        'Wide sliding door with step',            10),
+  ('/images/interior-curtains.webp',    'Curtains on every window',               11),
+  ('/images/interior-rear-bench.webp',  'Rear bench seating',                     12);
 -- No packages, destinations or testimonials are seeded: none were published by the business.
