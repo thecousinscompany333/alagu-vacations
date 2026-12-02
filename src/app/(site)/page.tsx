@@ -12,6 +12,7 @@ import { VehicleCard } from "@/components/site/VehicleCard";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 import { getGallery, getPackages, getSettings, getVehicles } from "@/lib/data";
 import { INDIA_REGION_ENQUIRIES } from "@/lib/regions";
+import { TRIP_ROUTES } from "@/lib/routes";
 import { FAQS, faqJsonLd, homeDescription, localBusinessJsonLd } from "@/lib/seo";
 import { formatPhone, phoneDigits, whatsappLink } from "@/lib/site";
 import type { TravelPackage } from "@/lib/types";
@@ -55,11 +56,11 @@ export default async function HomePage() {
               </p>
             )}
             <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl">
-              All Over India — <span className="text-gold-500">Travel</span> With Comfort &amp; Care
+              Force Urbania Tours from Dindigul — <span className="text-gold-500">Travel</span> All Over India
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
-              From mountains to beaches, temples to cities — plan group journeys across India in our 16-seater A/C Force
-              Urbania. Family, college, pilgrimage, honeymoon and customized package enquiries from Dindigul, backed by{" "}
+              Rent our 16-seater A/C Force Urbania in Dindigul for trips to the mountains, beaches, temples and cities
+              across India. Family, college, pilgrimage, honeymoon and customized Urbania tours, backed by{" "}
               <strong className="font-semibold text-white">Alagu Travels since 1992</strong>.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -79,10 +80,10 @@ export default async function HomePage() {
 
           <div className="relative mx-auto w-full max-w-md animate-fade-up [animation-delay:150ms] lg:max-w-none">
             <div className="relative ml-auto aspect-[4/5] w-[82%] overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-white/15">
-              <Image src="/images/van-front.webp" alt="Alagu Vacations' blue Force Urbania van" fill preload sizes="(min-width: 1024px) 34vw, 80vw" className="object-cover" />
+              <Image src="/images/van-front.webp" alt="Alagu Vacations' blue 16-seater Force Urbania tour van, Dindigul" fill preload sizes="(min-width: 1024px) 34vw, 80vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-8 left-0 aspect-square w-[46%] overflow-hidden rounded-[1.5rem] border-4 border-navy-900 shadow-2xl">
-              <Image src="/images/interior-aisle.webp" alt="Inside the van: rows of high-back seats with A/C vents" fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover" />
+              <Image src="/images/interior-aisle.webp" alt="Inside the Force Urbania: rows of high-back seats with A/C vents" fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover" />
             </div>
             <div className="absolute -left-2 top-8 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-navy-900 shadow-lift sm:-left-6">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-navy-100"><Snowflake className="h-5 w-5 text-navy-700" aria-hidden /></span>
@@ -102,7 +103,7 @@ export default async function HomePage() {
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <div className="relative">
             <div className="relative aspect-[517/420] overflow-hidden rounded-[2rem] shadow-card">
-              <Image src="/images/van-side.webp" alt="Side view of the Alagu Vacations blue Force Urbania van" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              <Image src="/images/van-side.webp" alt="Side view of the Alagu Vacations Force Urbania van for rent in Dindigul" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-6 -right-2 hidden w-44 overflow-hidden rounded-2xl border-4 border-ivory shadow-lift sm:block">
               <Image src="/images/logo.webp" alt="" width={176} height={176} className="h-auto w-full" />
@@ -111,13 +112,16 @@ export default async function HomePage() {
           <div>
             <SectionLabel>About Alagu Vacations</SectionLabel>
             <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-navy-900 sm:text-4xl">
-              Comfortable journeys for families and friends
+              Urbania tours from Dindigul for families and friends
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-muted">
-              Alagu Vacations offers <strong className="text-ink">tours and holiday packages</strong> from Dindigul. We take
-              booking enquiries for trips across India — budget getaways, planned packages, and routes you design with our team.
-              Explore more, travel comfortably, and discover incredible India together.
+              Alagu Vacations offers <strong className="text-ink">Force Urbania rental, tours and holiday packages</strong> from
+              Dindigul. We take booking enquiries for trips across India — budget getaways, planned packages, and routes you
+              design with our team. Explore more, travel comfortably, and discover incredible India together.
             </p>
+            <Link href="/urbania-rental-dindigul" className="mt-5 inline-flex items-center gap-1.5 font-semibold text-navy-700 hover:text-gold-600">
+              Urbania rental in Dindigul: details and booking <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
             <ul className="mt-7 grid gap-4 sm:grid-cols-2">
               <Point icon={<Wallet />} title="Budget-friendly trips" text="Trips for all your friends and family." />
               <Point icon={<Heart />} title="Luxury & comfort" text="A comfortable journey in our new A/C van." />
@@ -136,7 +140,7 @@ export default async function HomePage() {
       {/* ------------------------------------------------------------- Vehicles */}
       <section id="vehicles" className="bg-white py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading label="Our Vehicles" title="Travel in comfort" text="Meet our fleet. Every trip is planned around your group, your dates and your route." />
+          <SectionHeading label="Our Vehicles" title="Our 16-seater Force Urbania" text="Rent our A/C Urbania with an experienced driver. Every trip is planned around your group, your dates and your route." />
           <div className="mt-12 grid gap-8">
             {vehicles.map((v) => <VehicleCard key={v.id} vehicle={v} />)}
           </div>
@@ -161,6 +165,28 @@ export default async function HomePage() {
                   className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-700 hover:text-gold-600"
                 >
                   Enquire for {r.name} <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ------------------------------------------- Urbania routes from Dindigul */}
+      <section id="routes" className="bg-white py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label="From Dindigul"
+            title="Popular Urbania trips from Dindigul"
+            text="Hill stations, temple towns and Kerala, all within a day's drive. Approximate one-way distances; we confirm route and price after enquiry."
+          />
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {TRIP_ROUTES.map((r) => (
+              <li key={r.slug}>
+                <Link href={`/routes/${r.slug}`} className="group flex h-full flex-col rounded-[1.25rem] bg-ivory p-5 ring-1 ring-navy-100 transition hover:-translate-y-0.5 hover:shadow-card">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-gold-600">Dindigul to</span>
+                  <span className="mt-1 font-display text-xl font-semibold text-navy-900">{r.destination}</span>
+                  <span className="mt-2 text-sm text-muted">~{r.distanceKm} km · {r.driveTime}</span>
                 </Link>
               </li>
             ))}
@@ -228,7 +254,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading dark label="Why Choose Us" title="Travel the Alagu way" />
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <Why icon={<Snowflake />} title="Brand-new A/C van" text="Travel in our new Force Urbania with roof-mounted air-conditioning." />
+            <Why icon={<Snowflake />} title="Brand-new A/C Urbania" text="Travel in our new Force Urbania with roof-mounted air-conditioning, based in Dindigul." />
             <Why icon={<Users />} title="Room for 16" text="Individual high-back seats, so the whole group travels together." />
             <Why icon={<ShieldCheck />} title="Experienced drivers" text="Well-organised journeys with experienced drivers." />
             <Why icon={<Wallet />} title="Budget-friendly" text="Trips planned for families and friends, at budget-friendly prices." />
@@ -257,7 +283,7 @@ export default async function HomePage() {
       {/* ------------------------------------------------------------------ FAQ */}
       <section id="faq" className="bg-ivory py-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading label="FAQ" title="Common questions" />
+          <SectionHeading label="FAQ" title="Urbania rental and tour questions" />
           <div className="mt-10 divide-y divide-navy-100 rounded-3xl bg-white shadow-card ring-1 ring-navy-100">
             {FAQS.map((f) => (
               <details key={f.question} className="group px-6 py-5">

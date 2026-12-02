@@ -16,7 +16,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
       <div className="bg-navy-900 p-3 sm:p-4">
         <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-navy-800 sm:aspect-[5/4] lg:aspect-square">
           {main ? (
-            <Image src={main} alt={`${vehicle.name}: photo ${active + 1}`} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            <Image src={main} alt={`${vehicle.name} tour van, Dindigul: photo ${active + 1}`} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
           ) : null}
           {vehicle.seats && (
             <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-navy-900 shadow">
