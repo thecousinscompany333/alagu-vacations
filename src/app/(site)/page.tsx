@@ -12,7 +12,7 @@ import { VehicleCard } from "@/components/site/VehicleCard";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 import { getGallery, getPackages, getSettings, getVehicles } from "@/lib/data";
 import { INDIA_REGION_ENQUIRIES } from "@/lib/regions";
-import { faqJsonLd, homeDescription, localBusinessJsonLd } from "@/lib/seo";
+import { FAQS, faqJsonLd, homeDescription, localBusinessJsonLd } from "@/lib/seo";
 import { formatPhone, phoneDigits, whatsappLink } from "@/lib/site";
 import type { TravelPackage } from "@/lib/types";
 import { turnstileSiteKey } from "@/lib/turnstile-public";
@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: "Alagu Vacations | Tours & Holiday Packages",
       description,
-      images: [{ url: "/images/van-front.webp", alt: "Alagu Vacations Force Urbania van" }],
+      images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: "Alagu Vacations' blue Force Urbania van" }],
     },
   };
 }
@@ -102,7 +102,7 @@ export default async function HomePage() {
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <div className="relative">
             <div className="relative aspect-[517/420] overflow-hidden rounded-[2rem] shadow-card">
-              <Image src="/images/launch-garland.webp" alt="The Alagu Vacations team with the garlanded Urbania on launch day" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              <Image src="/images/van-side.webp" alt="Side view of the Alagu Vacations blue Force Urbania van" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-6 -right-2 hidden w-44 overflow-hidden rounded-2xl border-4 border-ivory shadow-lift sm:block">
               <Image src="/images/logo.webp" alt="" width={176} height={176} className="h-auto w-full" />
@@ -251,6 +251,24 @@ export default async function HomePage() {
             )}
           </div>
           <div className="mt-10"><Gallery items={gallery} /></div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------------ FAQ */}
+      <section id="faq" className="bg-ivory py-24">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading label="FAQ" title="Common questions" />
+          <div className="mt-10 divide-y divide-navy-100 rounded-3xl bg-white shadow-card ring-1 ring-navy-100">
+            {FAQS.map((f) => (
+              <details key={f.question} className="group px-6 py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-navy-900 [&::-webkit-details-marker]:hidden">
+                  <h3>{f.question}</h3>
+                  <span aria-hidden className="text-2xl leading-none text-gold-600 transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 leading-relaxed text-muted">{f.answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

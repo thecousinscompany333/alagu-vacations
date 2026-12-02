@@ -28,11 +28,10 @@ export const metadata: Metadata = {
     description,
     locale: "en_IN",
     images: [
-      { url: "/images/van-front.webp", width: 960, height: 1200, alt: "Alagu Vacations Force Urbania van" },
-      { url: "/images/poster-budget-package-trips.webp", width: 597, height: 343, alt: "Alagu Vacations: budget trips and package trips" },
+      { url: "/images/og-image.jpg", width: 1200, height: 630, alt: "Alagu Vacations' blue Force Urbania van" },
     ],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: ["/images/og-image.jpg"] },
   icons: { icon: "/images/logo-crown.webp", apple: "/images/logo.webp" },
   // Private demo deployments must never be indexed.
   ...(isDemoMode() ? { robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } } } : {}),

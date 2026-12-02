@@ -1,5 +1,5 @@
 import "server-only";
-import { cacheLife, cacheTag } from "next/cache";
+import { unstable_cache } from "next/cache";
 import { createPublicClient } from "./supabase/public";
 import { isSupabaseConfigured } from "./supabase/env";
 import { FALLBACK_GALLERY, FALLBACK_PACKAGES, FALLBACK_SETTINGS, FALLBACK_VEHICLES } from "./fallback";
@@ -8,10 +8,7 @@ import type { GalleryItem, SiteSettings, TravelPackage, Vehicle } from "./types"
 /** Tag invalidated by every admin content change (see app/admin/actions.ts). */
 export const CONTENT_TAG = "site-content";
 
-export async function getSettings(): Promise<SiteSettings> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(CONTENT_TAG);
+async function getSettingsUncached(): Promise<SiteSettings> {
   if (!isSupabaseConfigured) return FALLBACK_SETTINGS;
   const { data, error } = await createPublicClient().from("site_settings").select("*").eq("id", 1).maybeSingle();
   if (error || !data) {
@@ -21,10 +18,7 @@ export async function getSettings(): Promise<SiteSettings> {
   return { ...FALLBACK_SETTINGS, ...data } as SiteSettings;
 }
 
-export async function getVehicles(): Promise<Vehicle[]> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(CONTENT_TAG);
+async function getVehiclesUncached(): Promise<Vehicle[]> {
   if (!isSupabaseConfigured) return FALLBACK_VEHICLES;
   const { data, error } = await createPublicClient()
     .from("vehicles")
@@ -39,10 +33,7 @@ export async function getVehicles(): Promise<Vehicle[]> {
   return data as Vehicle[];
 }
 
-export async function getPackages(): Promise<TravelPackage[]> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(CONTENT_TAG);
+async function getPackagesUncached(): Promise<TravelPackage[]> {
   if (!isSupabaseConfigured) return FALLBACK_PACKAGES;
   const { data, error } = await createPublicClient()
     .from("packages")
@@ -57,10 +48,7 @@ export async function getPackages(): Promise<TravelPackage[]> {
   return data as TravelPackage[];
 }
 
-export async function getGallery(): Promise<GalleryItem[]> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag(CONTENT_TAG);
+async function getGalleryUncached(): Promise<GalleryItem[]> {
   if (!isSupabaseConfigured) return FALLBACK_GALLERY;
   const { data, error } = await createPublicClient()
     .from("gallery_items")
@@ -74,3 +62,14 @@ export async function getGallery(): Promise<GalleryItem[]> {
   }
   return data as GalleryItem[];
 }
+
+/**
+ * Shared content cache: refreshed hourly, and immediately when an admin edits content
+ * (updateTag(CONTENT_TAG) in actions/admin.ts). On Cloudflare it is stored in Workers KV.
+ */
+const CACHE = { revalidate: 3600, tags: [CONTENT_TAG] };
+
+export const getSettings = unstable_cache(getSettingsUncached, ["settings"], CACHE);
+export const getVehicles = unstable_cache(getVehiclesUncached, ["vehicles"], CACHE);
+export const getPackages = unstable_cache(getPackagesUncached, ["packages"], CACHE);
+export const getGallery = unstable_cache(getGalleryUncached, ["gallery"], CACHE);

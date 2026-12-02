@@ -67,10 +67,10 @@ export const FALLBACK_PACKAGES: TravelPackage[] = [];
 export const FALLBACK_GALLERY: GalleryItem[] = [
   ["/images/van-front.webp", "Our Force Urbania"],
   ["/images/interior-cabin.webp", "Spacious 16-seat cabin"],
-  ["/images/launch-garland.webp", "Launch day in Dindigul"],
+  ["/images/van-side.webp", "Blue Force Urbania, side view"],
   ["/images/van-side-wide.webp", "Ready for the road"],
   ["/images/interior-aisle.webp", "Comfortable seats with A/C vents"],
-  ["/images/launch-keys.webp", "Key handover, November 2026"],
+  ["/images/interior-seats.webp", "High-back seats with seat belts"],
   ["/images/interior-cockpit.webp", "Driver cabin"],
   ["/images/van-side-door.webp", "Wide sliding door with step"],
   ["/images/interior-curtains.webp", "Curtains on every window"],

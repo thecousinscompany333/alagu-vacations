@@ -23,8 +23,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components ("use cache") does not run on Cloudflare Workers yet (OpenNext adapter),
+  // so content caching uses unstable_cache in lib/data.ts instead.
+  cacheComponents: false,
   images: {
     remotePatterns,
     // Local Supabase runs on 127.0.0.1 in development.
