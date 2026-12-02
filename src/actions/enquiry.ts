@@ -2,6 +2,7 @@
 
 import { assertCaptcha } from "@/lib/captcha";
 import { createPublicClient } from "@/lib/supabase/public";
+import { createServiceClient } from "@/lib/supabase/service";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { assertDemoAccess } from "@/lib/demo-server";
 import { enquirySchema, UUID_RE, type EnquiryInput, type FieldErrors } from "@/lib/validation";
@@ -60,7 +61,10 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
   }
 
   const e = parsed.data;
-  const { data, error } = await createPublicClient().rpc("submit_enquiry", {
+  // submit_enquiry runs with the service role so it can't be called straight from the browser
+  // with the public anon key (which would skip the CAPTCHA and honeypot checks above).
+  const db = createServiceClient() ?? createPublicClient();
+  const { data, error } = await db.rpc("submit_enquiry", {
     p_full_name: e.full_name,
     p_mobile: e.mobile,
     p_email: e.email ?? "",

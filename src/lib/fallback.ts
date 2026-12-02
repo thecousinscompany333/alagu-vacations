@@ -65,9 +65,9 @@ export const FALLBACK_VEHICLES: Vehicle[] = [
 export const FALLBACK_PACKAGES: TravelPackage[] = [];
 
 export const FALLBACK_GALLERY: GalleryItem[] = [
-  ["/images/van-front.webp", "Our Force Urbania"],
-  ["/images/interior-cabin.webp", "Spacious 16-seat cabin"],
-  ["/images/van-side.webp", "Blue Force Urbania, side view"],
+  ["/images/van-front.webp", "Our 16-seater Force Urbania, Dindigul"],
+  ["/images/interior-cabin.webp", "Spacious 16-seat Urbania cabin"],
+  ["/images/van-side.webp", "Blue Force Urbania tour van, side view"],
   ["/images/van-side-wide.webp", "Ready for the road"],
   ["/images/interior-aisle.webp", "Comfortable seats with A/C vents"],
   ["/images/interior-seats.webp", "High-back seats with seat belts"],

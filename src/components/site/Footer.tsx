@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
+import { TRIP_ROUTES } from "@/lib/routes";
 import { formatPhone, phoneDigits, whatsappLink } from "@/lib/site";
 import type { SiteSettings } from "@/lib/types";
 import { Year } from "./Year";
@@ -29,7 +30,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           <p className="font-semibold text-white">Explore</p>
           <ul className="mt-4 space-y-2.5 text-sm">
             {[
-              ["/#about", "About Us"], ["/#vehicles", "Our Vehicles"], ["/#packages", "Packages"],
+              ["/#about", "About Us"], ["/urbania-rental-dindigul", "Urbania Rental, Dindigul"], ["/#vehicles", "Our Vehicles"], ["/#packages", "Packages"],
               ["/#gallery", "Gallery"], ["/book", "Book Your Trip"], ["/privacy", "Privacy Policy"], ["/terms", "Booking Terms"],
             ].map(([href, label]) => (
               <li key={href}><Link href={href} className="hover:text-gold-300">{label}</Link></li>
@@ -77,6 +78,16 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </ul>
         </div>
       </div>
+      <nav aria-label="Popular routes" className="border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">Urbania trips from Dindigul</p>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {TRIP_ROUTES.map((r) => (
+              <li key={r.slug}><Link href={`/routes/${r.slug}`} className="hover:text-gold-300">Dindigul to {r.destination}</Link></li>
+            ))}
+          </ul>
+        </div>
+      </nav>
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-7xl px-4 py-5 text-xs text-white/50 sm:px-6 lg:px-8">
           © <Year /> {settings.business_name}. All rights reserved.
