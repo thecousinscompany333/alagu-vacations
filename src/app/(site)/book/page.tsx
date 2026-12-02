@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Book Your Trip | Alagu Vacations",
     description: "Send your route, dates and passenger count. We confirm availability by phone or WhatsApp.",
+    images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: "Alagu Vacations' blue Force Urbania van" }],
   },
 };
 
