@@ -20,12 +20,16 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  // Force HTTPS for two years on this host (the site is only ever served over HTTPS).
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
 ];
 
 const nextConfig: NextConfig = {
   // Cache Components ("use cache") does not run on Cloudflare Workers yet (OpenNext adapter),
   // so content caching uses unstable_cache in lib/data.ts instead.
   cacheComponents: false,
+  // Don't advertise the framework in an X-Powered-By header.
+  poweredByHeader: false,
   images: {
     remotePatterns,
     // Local Supabase runs on 127.0.0.1 in development.
