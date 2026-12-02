@@ -102,7 +102,7 @@ export default async function HomePage() {
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <div className="relative">
             <div className="relative aspect-[517/420] overflow-hidden rounded-[2rem] shadow-card">
-              <Image src="/images/launch-garland.webp" alt="The Alagu Vacations team with the garlanded Urbania on launch day" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              <Image src="/images/van-side.webp" alt="Side view of the Alagu Vacations blue Force Urbania van" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-6 -right-2 hidden w-44 overflow-hidden rounded-2xl border-4 border-ivory shadow-lift sm:block">
               <Image src="/images/logo.webp" alt="" width={176} height={176} className="h-auto w-full" />

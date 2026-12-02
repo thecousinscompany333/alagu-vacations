@@ -39,10 +39,10 @@ values (
 insert into public.gallery_items (image_url, caption, sort_order) values
   ('/images/van-front.webp',            'Our Force Urbania',                      1),
   ('/images/interior-cabin.webp',       'Spacious 16-seat cabin',                 2),
-  ('/images/launch-garland.webp',       'Launch day in Dindigul',                 3),
+  ('/images/van-side.webp',             'Blue Force Urbania, side view',          3),
   ('/images/van-side-wide.webp',        'Ready for the road',                     4),
   ('/images/interior-aisle.webp',       'Comfortable seats with A/C vents',       5),
-  ('/images/launch-keys.webp',          'Key handover, November 2026',            6),
+  ('/images/interior-seats.webp',       'High-back seats with seat belts',        6),
   ('/images/interior-cockpit.webp',     'Driver cabin',                           7),
   ('/images/poster-new-services.webp',  'Budget trips and package trips',         8),
   ('/images/interior-dashboard.webp',   'Overhead TV screen',                     9),
